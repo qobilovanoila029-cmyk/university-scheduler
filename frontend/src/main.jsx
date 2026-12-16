@@ -44,44 +44,7 @@ console.log("LOAD ISHGA TUSHDI");
     console.log("DASHBOARD:", s.data);
     setStats(s.data);
 
-    const r=await api.get('/schedules');
-    console.log("SCHEDULES:", r.data);
-    setRows(r.data);
-
-    if(page in resources){
-      const d=await api.get('/manage/'+page);
-      setData(d.data);
-    }
-
-    if(page==='teacher-subjects'){
-      const t=await api.get('/manage/teachers');
-      const s=await api.get('/manage/subjects');
-      const a=await api.get('/teacher-subjects');
-
-      setTeachers(t.data);
-      setSubjects(s.data);
-      setAssignments(a.data);
-    }
-
-  } catch(e) {
-    console.log("LOAD XATOSI:", e);
-    setNotice(e.response?.data?.detail||'Ma’lumotlarni yuklashda xatolik');
-  }
-};
-useEffect(() => {
-  if (!token) return;
-
-  let active = true;
-
-  const checkAuth = async () => {
-    try {
-      const r = await api.get('/auth/me');
-
-      if (active) {
-        console.log("FOYDALANUVCHI:", r.data);
-        setUser(r.data);
-        await load();
-      }
+    
     } catch (error) {
       console.log(
         "AUTH XATOSI:",
@@ -106,38 +69,60 @@ async function saveResource(e){e.preventDefault();const form=new FormData(e.targ
 async function addLesson(e){e.preventDefault();const o=Object.fromEntries(new FormData(e.target).entries());['study_group_id','teacher_id','subject_id','room_id','day_of_week','slot'].forEach(k=>o[k]=Number(o[k]));try{await api.post('/schedules',o);setModal(false);load()}catch(e){setNotice(e.response?.data?.detail||'Dars qo‘shilmadi')}}
 async function auto(){if(!confirm('Avtomatik jadval tuzilsinmi? Mavjud darslar saqlanib qoladi.'))return;try{const r=await api.post('/schedules/auto-generate',{semester:'2026/2027-1'});setNotice(r.data.message);load()}catch(e){setNotice(e.response?.data?.detail||'Avtomatik tuzishda xatolik')}}
 if(!token)return <div className="login"><form onSubmit={login} className="login-card"><div className="brand-icon"><CalendarDays/></div><h1>Universitet dars jadvali</h1><p>Tizimga kirish</p><label>Login<input name="username" defaultValue="admin" required/></label><label>Parol<input name="password" type="password" defaultValue="Admin123!" required/></label><button disabled={busy}>{busy?'Kirilmoqda...':'Tizimga kirish'}</button><small>Birinchi kirish: admin / Admin123!</small></form></div>;
-const nav=[
- ['dashboard','Bosh sahifa',LayoutDashboard],
- ['schedule','Dars jadvali',CalendarDays],
- ['faculties','Fakultetlar',Building2],
- ['departments','Kafedralar',GraduationCap],
- ['groups','Guruhlar',Users],
-  ['groups','Guruhlar',Users],
- ['students','Talabalar',GraduationCap],
- ['teachers','O‘qituvchilar',Users],
- ['teachers','O‘qituvchilar',Users],
- ['teacher-subjects','Fan biriktirish',BookOpen],
- ['subjects','Fanlar',BookOpen],
- ['rooms','Auditoriyalar',DoorOpen],
- ['users','Administratorlar',Users],
- ['settings','Sozlamalar',CalendarDays]
-];
+const nav=[const r=await api.get('/schedules');
+    console.log("SCHEDULES:", r.data);
+    setRows(r.data);
 
-return (
-  <div className="app">
-    <aside className={mobile ? 'sidebar open' : 'sidebar'}>
-      <div className="logo">
-        <div className="brand-icon"><CalendarDays /></div>
-        <span>UNIVERSITY<br /><b>SCHEDULE</b></span>
-        <button className="mobile-close" onClick={() => setMobile(false)}>
-          <X />
-        </button>
-      </div>
+    if(page in resources){
+      const d=await api.get('/manage/'+page);
+      setData(d.data);
+    }
 
-      <div className="nav-label">ASOSIY MENYU</div>
+    if(page==='teacher-subjects'){
+      const t=await api.get('/manage/teachers');
+      const s=await api.get('/manage/subjects');
+      const a=await api.get('/teacher-subjects');
+
+      setTeachers(t.data);
+      setSubjects(s.data);
+      setAssignments(a.data);
+    }
+
+  } catch(e) {
+    console.log("LOAD XATOSI:", e);
+    setNotice(e.response?.data?.detail||'Ma’lumotlarni yuklashda xatolik');
+  }
+};
+
+useEffect(() => {
+  if (!token) return;
+
+  let active = true;
+
+  const checkAuth = async () => {
+    try {
+      const r = await api.get('/auth/me');
+
+      if (active) {
+        console.log("FOYDALANUVCHI ROLI:", r.data.role);
+        setUser(r.data);
+        await load();
+      }
+    } catch (e) {
+      console.log("AUTH XATOSI:", e);
+      if (active) setUser(null);
+    }
+  };
+
+  checkAuth();
+
+  return () => {
+    active = false;
+  };
+}, [token]);
 
       {nav
-        .filter(([id]) => id !== 'users' || user?.role === 'super_admin')
+        .filter(([id]) => id !== 'users' || ['super_admin', 'admin'].includes(user?.role))
         .map(([id, label, Icon]) => (
           <button
             key={id}
