@@ -8,8 +8,16 @@ from . import models, schemas
 from .security import verify_password, hash_password, create_token, current_user, require_admin
 
 app = FastAPI(title="Universitet dars jadvalini boshqarish tizimi", version="1.0.0")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
-Base.metadata.create_all(bind=engine)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "https://university-scheduler-frontend-lspm.onrender.com"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)Base.metadata.create_all(bind=engine)
 
 @app.on_event("startup")
 def seed_admin():
