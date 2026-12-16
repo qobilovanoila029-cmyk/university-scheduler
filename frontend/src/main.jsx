@@ -1,4 +1,4 @@
-import Settings from './services/settings';
+import Settings from './settings';
 import React,{useEffect,useState} from 'react';
 import{createRoot}from'react-dom/client';
 import{LayoutDashboard,CalendarDays,Users,BookOpen,DoorOpen,GraduationCap,LogOut,Plus,Trash2,RefreshCw,Menu,X,Building2,Download}from'lucide-react';
