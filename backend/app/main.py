@@ -69,6 +69,7 @@ RESOURCES={
  "teachers":(models.Teacher,schemas.TeacherIn),
  "subjects":(models.Subject,schemas.SubjectIn),
  "rooms":(models.Room,schemas.RoomIn),
+ "students":(models.Student,schemas.StudentIn),
 }
 @app.get("/api/users", response_model=list[schemas.UserAdminOut])
 def get_users(

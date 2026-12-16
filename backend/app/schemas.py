@@ -57,3 +57,20 @@ class ScheduleIn(BaseModel):
     lesson_type: str = "Ma'ruza"
     semester: str = "2026/2027-1"
 class AutoGenerateIn(BaseModel): semester: str = "2026/2027-1"
+class StudentIn(BaseModel):
+    student_id: str
+    full_name: str
+    group_id: int
+    phone: Optional[str] = None
+    is_active: bool = True
+
+
+class StudentOut(BaseModel):
+    id: int
+    student_id: str
+    full_name: str
+    group_id: int
+    phone: Optional[str] = None
+    is_active: bool
+
+    model_config = ConfigDict(from_attributes=True)

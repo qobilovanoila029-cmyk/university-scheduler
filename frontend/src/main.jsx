@@ -26,7 +26,15 @@ const times = (savedSettings.times || [
   { start: "16:30", end: "17:50" },
 ]).map(t => `${t.start}–${t.end}`);
 function App(){const[token,setToken]=useState(localStorage.getItem('token'));console.log("APP ISHLADI. TOKEN:", token);const[user,setUser]=useState(null);const[page,setPage]=useState('dashboard');const[data,setData]=useState({});const[stats,setStats]=useState({});const [teachers,setTeachers]=useState([]);const [subjects,setSubjects]=useState([]);const [assignments,setAssignments]=useState([]);const[rows,setRows]=useState([]);const[modal,setModal]=useState(false);const[notice,setNotice]=useState('');const[busy,setBusy]=useState(false);const[mobile,setMobile]=useState(false);
-const resources={faculties:{title:'Fakultetlar',fields:[['name','Fakultet nomi']]},departments:{title:'Kafedralar',fields:[['name','Kafedra nomi'],['faculty_id','Fakultet ID','number']]},groups:{title:'Guruhlar',fields:[['name','Guruh nomi'],['course','Kurs','number'],['student_count','Talabalar soni','number'],['faculty_id','Fakultet ID','number'],['shift','Smena (1 yoki 2)','number']]},teachers:{title:'O‘qituvchilar',fields:[['full_name','F.I.Sh.'],['department_id','Kafedra ID','number'],['weekly_limit','Haftalik soat','number']]},subjects:{title:'Fanlar',fields:[['name','Fan nomi'],['code','Fan kodi'],['weekly_hours','Haftalik soat','number']]},rooms:{title:'Auditoriyalar',fields:[['name','Xona raqami'],['capacity','Sig‘imi','number'],['room_type','Xona turi']]}};
+const resources={faculties:{title:'Fakultetlar',fields:[['name','Fakultet nomi']]},departments:{title:'Kafedralar',fields:[['name','Kafedra nomi'],['faculty_id','Fakultet ID','number']]},groups:{title:'Guruhlar',fields:[['name','Guruh nomi'],['course','Kurs','number'],['student_count','Talabalar soni','number'],['faculty_id','Fakultet ID','number'],['shift','Smena (1 yoki 2)','number']]},teachers:{title:'O‘qituvchilar',fields:[['full_name','F.I.Sh.'],['department_id','Kafedra ID','number'],['weekly_limit','Haftalik soat','number']]},subjects:{title:'Fanlar',fields:[['name','Fan nomi'],['code','Fan kodi'],['weekly_hours','Haftalik soat','number']]},rooms:{title:'Auditoriyalar',fields:[['name','Xona raqami'],['capacity','Sig‘imi','number'],['room_type','Xona turi']]},students: {
+  title: 'Talabalar',
+  fields: [
+    ['student_id', 'Talaba ID'],
+    ['full_name', 'F.I.Sh.'],
+    ['group_id', 'Guruh ID', 'number'],
+    ['phone', 'Telefon']
+  ]
+}};
 
 const load=async()=>{
   console.log("LOAD ISHGA TUSHDI");
@@ -104,6 +112,9 @@ const nav=[
  ['faculties','Fakultetlar',Building2],
  ['departments','Kafedralar',GraduationCap],
  ['groups','Guruhlar',Users],
+  ['groups','Guruhlar',Users],
+ ['students','Talabalar',GraduationCap],
+ ['teachers','O‘qituvchilar',Users],
  ['teachers','O‘qituvchilar',Users],
  ['teacher-subjects','Fan biriktirish',BookOpen],
  ['subjects','Fanlar',BookOpen],

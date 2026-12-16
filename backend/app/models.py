@@ -32,7 +32,22 @@ class StudyGroup(Base):
     faculty_id: Mapped[int] = mapped_column(ForeignKey("faculties.id"))
     shift: Mapped[int] = mapped_column(Integer, default=1)
 
+class Student(Base):
+    __tablename__ = "students"
 
+    id: Mapped[int] = mapped_column(primary_key=True)
+    student_id: Mapped[str] = mapped_column(
+        String(30), unique=True, index=True
+    )
+    full_name: Mapped[str] = mapped_column(String(160))
+    group_id: Mapped[int] = mapped_column(
+        ForeignKey("study_groups.id")
+    )
+    phone: Mapped[str | None] = mapped_column(
+        String(30), nullable=True
+    )
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    
 class Teacher(Base):
     __tablename__ = "teachers"
     id: Mapped[int] = mapped_column(primary_key=True)
